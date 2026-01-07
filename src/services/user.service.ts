@@ -1,5 +1,5 @@
 import { UserRepository } from "../repositories/user.repository";
-import { User } from "../utils/entity/User";
+import { User } from "../utils/models/User";
 import { BadRequestError, NotFoundError } from "../utils/errors/HttpErrors";
 import { CreateUserDTOType } from "../dto/user.dto";
 

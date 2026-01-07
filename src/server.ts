@@ -1,20 +1,15 @@
-import "reflect-metadata"
 import app from "./app";
 import dotenv from "dotenv";
-import { AppDataSource } from "./config/data-source";
+import { connectMongoDB } from "./config/mongo";
 
 dotenv.config();
 
 const PORT = process.env.PORT || 3000;
 
-AppDataSource.initialize()
-  .then(() => {
-    console.log("Database connected.");
-    app.listen(PORT, () => {
-      console.log("Server running on port:", PORT);
-    });
-  })
-  .catch((err) => {
-    console.error("Database connection failed:", err);
-    process.exit(1);
+(async () => {
+  await connectMongoDB();
+  console.log("Database connected.");
+  app.listen(PORT, () => {
+    console.log("Server running on port:", PORT);
   });
+})();

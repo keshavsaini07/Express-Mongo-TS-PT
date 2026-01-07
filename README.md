@@ -3,9 +3,9 @@
 2. Controllers
 3. Services
 4. Repository
-5. TypeORM - for handling queries
+5. Mongoose - for handling queries
 6. Custom Error Handling
-7. Database - PostgreSQL, but can use any.
+7. Database - MongoDB, but can use any.
 8. Validation - ZOD
 9. DTOs - Data Transfer Object (ZOD)
 10. Docker Setup
@@ -121,6 +121,15 @@ Error thrown / Promise rejected
 next(error)
   ↓
 Global error middleware
+
+# Correct Mental Model
+MongoDB → Repository → Domain Type
+                         ↓
+                    Service
+                         ↓
+                    Controller
+                         ↓
+                     Output DTO
 
 
 # Production Dockerfile Setup:

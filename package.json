@@ -7,11 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
-    "typeorm": "typeorm-ts-node-commonjs",
-    "migration:generate": "npm run typeorm -- migration:generate src/migrations/Init -d src/data-source.ts",
-    "migration:run": "npm run typeorm -- migration:run -d src/data-source.ts",
-    "migration:revert": "npm run typeorm -- migration:revert -d src/data-source.ts"
+    "start": "node dist/server.js"
   },
   "keywords": [],
   "author": "",
@@ -24,10 +20,8 @@
     "express-rate-limit": "^8.2.1",
     "helmet": "^8.1.0",
     "http-status-codes": "^2.3.0",
+    "mongoose": "^9.1.2",
     "morgan": "^1.10.1",
-    "pg": "^8.16.3",
-    "reflect-metadata": "^0.2.2",
-    "typeorm": "^0.3.28",
     "zod": "^4.3.5"
   },
   "devDependencies": {
